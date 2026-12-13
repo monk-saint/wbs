@@ -117,9 +117,7 @@
                     "com.blockfit.puzzlegame": ["puzzle", "text-fuchsia-400"],
                     "com.breathguide.calmfocusapp": ["wind", "text-teal-400"],
                     "app.redbanana.claimready": ["receipt", "text-emerald-400"],
-                    "file-info.html": ["file-search", "text-slate-300"],
                     "com.flashlight.screenlight.sos": ["flashlight", "text-yellow-400"],
-                    "formatkit.html": ["type", "text-violet-400"],
                     "com.incometax.oldnewcalculator": ["indian-rupee", "text-blue-400"],
                     "emi-calculator.html": ["calculator", "text-emerald-400"],
                     "nonogram-logic-pic-puzzle.html": ["grid-3x3", "text-lime-400"],
@@ -133,11 +131,10 @@
                     "app.redbanana.pinglater": ["bell", "text-orange-400"],
                     "app.privacyscreenshot.editor": ["eye-off", "text-purple-400"],
                     "com.simpleqr.scanandcreate": ["qr-code", "text-emerald-400"],
-                    "utc-clock-pro.html": ["globe", "text-indigo-400"],
                     "app.redbanana.warrantyservicetracker": ["wrench", "text-blue-400"]
                 };
                 const linkClass = "inline-flex items-center justify-center space-x-2 flex-1 bg-slate-800/90 hover:bg-brand-600 text-slate-200 hover:text-white py-2.5 rounded-lg text-xs font-semibold border border-slate-700/80 transition-all";
-                for (const app of apps) {
+                for (const app of apps.filter((item) => item.kind === "android")) {
                     const card = document.createElement("div");
                     card.className = "bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 hover:border-slate-700 transition-all flex flex-col justify-between group";
                     const top = document.createElement("div");
@@ -156,7 +153,7 @@
                     title.textContent = app.name;
                     const id = document.createElement("p");
                     id.className = "text-xs text-slate-400 font-mono";
-                    id.textContent = app.kind === "android" ? app.package : "Chrome extension";
+                    id.textContent = app.package;
                     copy.append(title, id);
                     row.append(badge, copy);
                     top.append(row);
@@ -169,7 +166,7 @@
                         store.rel = "noopener noreferrer";
                         store.className = linkClass;
                         store.innerHTML = '<i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i><span></span>';
-                        store.querySelector("span").textContent = app.kind === "android" ? "Google Play" : "Chrome Web Store";
+                        store.querySelector("span").textContent = "Google Play";
                         actions.append(store);
                     }
                     const policy = document.createElement("a");
